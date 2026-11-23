@@ -1,0 +1,19 @@
+{"title":"$14,439 profit = <em>spending money?</em>","who":"friend · me",
+"events":[
+{"card":{"img":"file:///home/claude/yt/img/bookkeeping.jpg","a":"The sheet says<br><em>$14,439</em> profit.","b":"Can you spend it?","url":false},"dur":2.2},
+{"s":"l","t":"6 months in and my sheet says $14,439 profit!!","dur":1.5},
+{"s":"l","t":"treating myself to a $3,000 laptop","dur":1.3},
+{"s":"r","t":"wait","typing":0.4,"dur":0.8},
+{"s":"r","t":"is that profit or cash in the bank?","dur":1.5},
+{"s":"l","t":"there's a difference??","typing":0.4,"dur":1.2},
+{"s":"r","t":"profit is BEFORE tax","typing":0.5,"dur":1.2},
+{"s":"r","t":"$14,439 × 92.35% = $13,334.42","c":"calc","typing":0.4,"dur":1.6},
+{"s":"r","t":"× 15.3% = $2,040.17 self-employment tax","c":"big","dur":2.2},
+{"s":"l","t":"oh","typing":0.3,"dur":0.9},
+{"s":"r","t":"and income tax comes on top of that","typing":0.5,"dur":1.5},
+{"s":"l","t":"ok maybe a $1,200 laptop","typing":0.5,"dur":1.3},
+{"s":"r","t":"is it for the business?","typing":0.4,"dur":1.2},
+{"s":"l","t":"...it's for games","typing":0.7,"dur":1.4},
+{"s":"r","t":"then it's an owner draw. not a business expense.","c":"big","typing":0.5,"dur":2.4},
+{"card":{"img":"file:///home/claude/yt/img/freelance.jpg","a":"Would <em>you</em> buy<br>the laptop?","b":"Free bookkeeping spreadsheet:","url":true},"dur":3.2}
+]}
