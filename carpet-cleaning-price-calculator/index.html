@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Carpet Cleaning Price Calculator: Cost per Square Foot &amp; per Room – Bookkeeping Sheets</title>
+<meta name="robots" content="noindex,follow">
+<link rel="canonical" href="https://bookkeepingsheets.com/carpet-cleaning-price-calculator/">
+<style>@font-face{font-family:Manrope;src:url(../assets/manrope.woff2) format('woff2');font-weight:200 800;font-display:swap}
+html,body{margin:0;padding:0;background:#fff}
+body{font-family:Manrope,system-ui,-apple-system,'Segoe UI',Arial,sans-serif;color:#1b2733;font-size:16px;line-height:1.5;padding:4px 10px 0}
+.bk2{margin:0!important}
+.bse-credit{font-size:13px;color:#64748b;text-align:center;padding:10px 6px 14px}
+.bse-credit a{color:#0f766e;font-weight:700;text-decoration:none}
+.bse-credit a:hover{text-decoration:underline}</style>
+<script>window.BS_PAGE="https://bookkeepingsheets.com/carpet-cleaning-price-calculator/";</script>
+</head><body>
+<div id="bs-cc" class="bs-tool"></div>
+<div class="bse-credit">Free calculator by <a href="https://bookkeepingsheets.com/carpet-cleaning-price-calculator/?utm_source=embed&utm_medium=iframe" target="_blank" rel="noopener">Bookkeeping Sheets</a></div>
+<script>(window.BSKQ=window.BSKQ||[]).push({id:'bs-cc',key:'cc',title:'Carpet Cleaning Price Calculator',
+inputs:[{id:'sf',label:'Carpet area (square feet)',ph:'800',step:10},{id:'st',label:'Stair steps',def:'0',step:1},{id:'pt',label:'Rooms needing pet or spot treatment',def:'0',step:1},{id:'me',label:'Cleaning method',type:'select',opts:[['300','Hot water extraction (steam)'],['450','Low-moisture / encapsulation']],def:'300'},{id:'su',label:'Setup and pack-up time per job (minutes)',def:'30',step:5},{id:'wg',label:'Technician pay per hour ($)',def:'20',step:0.5},{id:'cn',label:'Technicians on the job',def:'1',step:1},{id:'ch',label:'Truck, fuel and solution per job ($)',def:'25',step:1},{id:'tv',label:'Travel time per job (minutes)',def:'20',step:1},{id:'oh',label:'Overhead: insurance, ads, equipment (% of price)',def:'15',step:1},{id:'mg',label:'Profit margin (% of price)',def:'20',step:1},{id:'mn',label:'Minimum charge ($)',def:'125',step:5}],
+demo:{sf:'800',st:'13',pt:'1',me:'300',su:'30',wg:'20',cn:'1',ch:'25',tv:'20',oh:'15',mg:'20',mn:'125'},
+calc:function(v,F){var sf=v.sf;if(!(sf>0))return {hint:'Enter the carpet area in square feet (a typical bedroom is about 150 to 200 sq ft).'};
+ var cn=Math.max(1,v.cn||1),me=+v.me||300,k=1-((v.oh||0)+(v.mg||0))/100;if(k<=0.05)return {hint:'Overhead plus margin must be well under 100%.'};
+ function job(a,st,pt,m){var ph=a/m+(st||0)*2/60+(pt||0)*10/60,su=(v.su||0)/60*cn,tr=(v.tv||0)/60*cn,lab=(ph+su+tr)*(v.wg||0)*1.12,c=lab+(v.ch||0)+(pt||0)*4,raw=Math.ceil(c/k/5)*5;return {ph:ph,su:su,tr:tr,lab:lab,c:c,raw:raw,p:Math.max(v.mn||0,raw)};}
+ var j=job(sf,v.st,v.pt,me),oh=j.p*(v.oh||0)/100,pr=j.p-j.c-oh,on=(j.ph+j.su)/cn;
+ return {kpis:[['Price for this job',F.money(j.p,0),'g'],['Time in the home',(Math.round(on*4)/4)+' hrs with '+cn+' tech'+(cn>1?'s':'')],['Price per sq ft',F.money(j.p/sf,2)],['Profit this job',F.money(pr,0),'w']],
+ tables:[{title:'How the price is built',head:['Item','Amount'],rows:[['Cleaning time (carpet, stairs, treatments)',j.ph.toFixed(1)+' person-hours'],['Setup and pack-up',j.su.toFixed(1)+' person-hours'],['Travel',j.tr.toFixed(1)+' person-hours'],['Labor incl. 12% payroll costs',F.money(j.lab,2)],['Truck, fuel, solution and treatment product',F.money(j.c-j.lab,2)],['Job cost',F.money(j.c,2)],['Overhead ('+F.pct(v.oh||0,0)+')',F.money(oh,2)],['Profit',F.money(pr,2)],['Price (rounded up to $5'+(j.p>j.raw?', minimum charge applied':'')+')',F.money(j.p,0)]]},
+ {title:'Quick quote by number of rooms (200 sq ft each, no stairs)',head:['Rooms','Steam','Low-moisture'],rows:[1,2,3,4,5,6].map(function(r){return [r+(r>1?' rooms':' room'),F.money(job(r*200,0,0,300).p,0),F.money(job(r*200,0,0,450).p,0)]})}],
+ note:'Time estimate: about 300 sq ft per person-hour for hot water extraction and 450 for low-moisture cleaning, including moving light furniture; 2 minutes per stair step and 10 minutes per pet-treated room. These are planning assumptions, not industry data. Time a few real jobs and adjust.'}}});
+</script>
+<script src="../assets/kit.js"></script>
+<script>(function(){function h(){try{var c=document.querySelector('.bse-credit');var y=Math.ceil((c||document.body).getBoundingClientRect().bottom+window.scrollY);if(y!==window.__bsH){window.__bsH=y;parent.postMessage({bsEmbed:1,h:y},'*')}}catch(e){}}
+window.addEventListener('load',function(){h();setTimeout(h,600);setTimeout(h,2000)});
+if(window.ResizeObserver)new ResizeObserver(h).observe(document.body);})();</script>
+</body></html>

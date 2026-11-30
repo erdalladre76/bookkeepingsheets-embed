@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Self-Employment Tax Calculator 2026 (Free, With Examples) – Bookkeeping Sheets</title>
+<meta name="robots" content="noindex,follow">
+<link rel="canonical" href="https://bookkeepingsheets.com/self-employment-tax-calculator/">
+<style>@font-face{font-family:Manrope;src:url(../assets/manrope.woff2) format('woff2');font-weight:200 800;font-display:swap}
+html,body{margin:0;padding:0;background:#fff}
+body{font-family:Manrope,system-ui,-apple-system,'Segoe UI',Arial,sans-serif;color:#1b2733;font-size:16px;line-height:1.5;padding:4px 10px 0}
+.bk2{margin:0!important}
+.bse-credit{font-size:13px;color:#64748b;text-align:center;padding:10px 6px 14px}
+.bse-credit a{color:#0f766e;font-weight:700;text-decoration:none}
+.bse-credit a:hover{text-decoration:underline}</style><style>
+#bs-se{--n:#12355B;--g:#1D7A4F;--m:#E8F3EC;--b:#d5dde6;font-family:inherit;margin:2rem 0}
+#bs-se *{box-sizing:border-box}
+#bs-se .se-card{border:1px solid var(--b);border-radius:14px;background:#fff;padding:20px;box-shadow:0 2px 10px rgba(18,53,91,.06)}
+#bs-se .se-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-bottom:14px}
+#bs-se label{display:block;font-size:.8rem;font-weight:600;color:#4a5a6a;margin-bottom:4px}
+#bs-se input,#bs-se select{width:100%;padding:9px 10px;border:1px solid var(--b);border-radius:8px;font:inherit;font-size:.95rem;background:#fffdf3}
+#bs-se input:focus,#bs-se select:focus{outline:2px solid var(--g);border-color:var(--g)}
+#bs-se .se-kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-bottom:16px}
+#bs-se .se-kpi div{background:#f3f6f9;border-radius:10px;padding:12px}
+#bs-se .se-kpi div.g{background:var(--m)}
+#bs-se .se-kpi b{display:block;font-size:1.25rem;color:var(--n)}
+#bs-se .se-kpi span{font-size:.72rem;color:#4a5a6a;font-weight:600;text-transform:uppercase;letter-spacing:.03em}
+#bs-se .se-scroll{overflow-x:auto}
+#bs-se table{width:100%;border-collapse:collapse;font-size:.88rem}
+#bs-se td{padding:7px 8px;border-bottom:1px solid #edf1f5}
+#bs-se .r{text-align:right;white-space:nowrap}
+#bs-se tr.se-hl td{background:var(--m);font-weight:700}
+#bs-se .se-hint{font-size:.85rem;color:#5b6876;margin:12px 0 0}
+#bs-se .se-warn{font-size:.88rem;background:#fff1dc;border-radius:8px;padding:10px 12px;margin:12px 0 0}
+#bs-se .se-btn{border:1px solid var(--n);background:#fff;color:var(--n);border-radius:9px;padding:8px 14px;font:inherit;font-size:.85rem;font-weight:600;cursor:pointer;margin:12px 6px 0 0}
+</style>
+<script>window.BS_PAGE="https://bookkeepingsheets.com/self-employment-tax-calculator/";</script>
+</head><body>
+<div id="bs-se" class="bs-tool">
+
+<div class="se-card">
+<div class="se-grid">
+<div><label for="se-profit">Net self-employment profit for 2026 ($)</label><input id="se-profit" type="number" step="0.01" inputmode="decimal" placeholder="60000"></div>
+<div><label for="se-wages">W-2 wages from a job, if any ($)</label><input id="se-wages" type="number" step="0.01" inputmode="decimal" placeholder="0"></div>
+<div><label for="se-status">Filing status</label><select id="se-status"><option value="single">Single</option><option value="mfj">Married filing jointly</option><option value="mfs">Married filing separately</option><option value="hoh">Head of household</option></select></div>
+</div>
+<div id="se-out" aria-live="polite"></div>
+<button type="button" class="se-btn" id="se-demo">Load example</button><button type="button" class="se-btn" id="se-reset">Reset</button>
+<p class="se-hint">Uses 2026 rules: 15.3% rate, 92.35% of profit, $184,500 Social Security wage base. Your numbers stay in your browser.</p>
+</div>
+</div>
+<div class="bse-credit">Free calculator by <a href="https://bookkeepingsheets.com/self-employment-tax-calculator/?utm_source=embed&utm_medium=iframe" target="_blank" rel="noopener">Bookkeeping Sheets</a></div>
+<script>(function(){
+var R=document.getElementById('bs-se');if(!R||R.dataset.init)return;R.dataset.init=1;
+var $=function(i){return document.getElementById(i)};
+var BASE=184500,TH={single:200000,mfj:250000,mfs:125000,hoh:200000};
+function num(v){v=parseFloat(String(v).replace(/[$,\s]/g,''));return isFinite(v)?v:NaN}
+function money(v){return (v<0?'-':'')+'$'+Math.abs(v).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})}
+function r2(v){return Math.round(v*100)/100}
+var IDS=['se-profit','se-wages','se-status'];
+function calc(){var p=num($('se-profit').value),w=num($('se-wages').value)||0,st=$('se-status').value,o=$('se-out');
+ if(!isFinite(p)||p<=0){o.innerHTML='<p class="se-hint">Enter your net self-employment profit (for example, Schedule C line 31) to see your estimate.</p>';return}
+ var e=r2(p*0.9235);
+ if(e<400){o.innerHTML='<p class="se-hint">Your net earnings from self-employment are '+money(e)+'. Below $400, you generally don’t owe self-employment tax.</p>';return}
+ var ssb=Math.max(0,Math.min(e,BASE-w)),ss=r2(ssb*0.124),md=r2(e*0.029),tot=r2(ss+md),half=r2(tot/2);
+ var th=TH[st]||200000,add=r2(Math.max(0,Math.min(e,e+w-th))*0.009);
+ var h='<div class="se-kpi"><div class="g"><span>Self-employment tax</span><b>'+money(tot)+'</b></div><div><span>Deductible half</span><b>'+money(half)+'</b></div><div><span>Quarterly set-aside (SE tax only)</span><b>'+money(r2(tot/4))+'</b></div><div><span>Effective SE rate on profit</span><b>'+(Math.round(tot/p*1000)/10)+'%</b></div></div>';
+ h+='<div class="se-scroll"><table><tbody><tr><td>Net profit</td><td class="r">'+money(p)+'</td></tr><tr><td>&times; 92.35% = net earnings from self-employment</td><td class="r">'+money(e)+'</td></tr><tr><td>Social Security: 12.4% on '+money(ssb)+(ssb<e?' (capped at the $184,500 wage base'+(w?' minus W-2 wages':'')+')':'')+'</td><td class="r">'+money(ss)+'</td></tr><tr><td>Medicare: 2.9% on '+money(e)+'</td><td class="r">'+money(md)+'</td></tr><tr class="se-hl"><td>Self-employment tax</td><td class="r">'+money(tot)+'</td></tr></tbody></table></div>';
+ if(add>0)h+='<p class="se-warn">You may also owe about <b>'+money(add)+'</b> of Additional Medicare Tax (0.9% above '+money(th).replace('.00','')+' for your filing status), figured on Form 8959.</p>';
+ h+='<p class="se-hint">This is self-employment tax only. Federal and state income tax are extra. Many people set aside 25–30% of profit in total.</p>';
+ o.innerHTML=h;try{localStorage.setItem('bs-se-v1',JSON.stringify(IDS.map(function(i){return $(i).value})))}catch(e){}}
+IDS.forEach(function(i){$(i).addEventListener('input',calc);$(i).addEventListener('change',calc)});
+$('se-demo').onclick=function(){$('se-profit').value='60000';$('se-wages').value='';$('se-status').value='single';calc()};
+$('se-reset').onclick=function(){$('se-profit').value='';$('se-wages').value='';calc()};
+try{var s=JSON.parse(localStorage.getItem('bs-se-v1')||'null');if(s)IDS.forEach(function(i,k){if(s[k])$(i).value=s[k]})}catch(e){}
+calc();
+})();
+</script>
+<script src="../assets/kit.js"></script>
+<script>(function(){function h(){try{var c=document.querySelector('.bse-credit');var y=Math.ceil((c||document.body).getBoundingClientRect().bottom+window.scrollY);if(y!==window.__bsH){window.__bsH=y;parent.postMessage({bsEmbed:1,h:y},'*')}}catch(e){}}
+window.addEventListener('load',function(){h();setTimeout(h,600);setTimeout(h,2000)});
+if(window.ResizeObserver)new ResizeObserver(h).observe(document.body);})();</script>
+</body></html>

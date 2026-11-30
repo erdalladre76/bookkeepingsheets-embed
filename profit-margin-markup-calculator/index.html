@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Profit Margin and Markup Calculator (Free, with Formulas) – Bookkeeping Sheets</title>
+<meta name="robots" content="noindex,follow">
+<link rel="canonical" href="https://bookkeepingsheets.com/profit-margin-markup-calculator/">
+<style>@font-face{font-family:Manrope;src:url(../assets/manrope.woff2) format('woff2');font-weight:200 800;font-display:swap}
+html,body{margin:0;padding:0;background:#fff}
+body{font-family:Manrope,system-ui,-apple-system,'Segoe UI',Arial,sans-serif;color:#1b2733;font-size:16px;line-height:1.5;padding:4px 10px 0}
+.bk2{margin:0!important}
+.bse-credit{font-size:13px;color:#64748b;text-align:center;padding:10px 6px 14px}
+.bse-credit a{color:#0f766e;font-weight:700;text-decoration:none}
+.bse-credit a:hover{text-decoration:underline}</style><style>
+#bs-pm{--n:#12355B;--g:#1D7A4F;--m:#E8F3EC;--b:#d5dde6;font-family:inherit;margin:2rem 0}
+#bs-pm *{box-sizing:border-box}
+#bs-pm .pm-card{border:1px solid var(--b);border-radius:14px;background:#fff;padding:20px;box-shadow:0 2px 10px rgba(18,53,91,.06)}
+#bs-pm .pm-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:14px}
+#bs-pm label{display:block;font-size:.8rem;font-weight:600;color:#4a5a6a;margin-bottom:4px}
+#bs-pm input,#bs-pm select{width:100%;padding:9px 10px;border:1px solid var(--b);border-radius:8px;font:inherit;font-size:.95rem;background:#fffdf3}
+#bs-pm input:focus,#bs-pm select:focus{outline:2px solid var(--g);border-color:var(--g)}
+#bs-pm .pm-kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+#bs-pm .pm-kpi div{background:#f3f6f9;border-radius:10px;padding:12px}
+#bs-pm .pm-kpi div.g{background:var(--m)}#bs-pm .pm-kpi div.d{background:#fde4e4}
+#bs-pm .pm-kpi b{display:block;font-size:1.2rem;color:var(--n)}
+#bs-pm .pm-kpi span{font-size:.72rem;color:#4a5a6a;font-weight:600;text-transform:uppercase;letter-spacing:.03em}
+#bs-pm .pm-ex,#bs-pm .pm-hint{font-size:.85rem;color:#5b6876;margin:12px 0 0}
+#bs-pm .pm-err{color:#a12626;font-weight:600}
+#bs-pm .pm-btn{border:1px solid var(--n);background:#fff;color:var(--n);border-radius:9px;padding:8px 14px;font:inherit;font-size:.85rem;font-weight:600;cursor:pointer;margin-top:12px}
+</style>
+<script>window.BS_PAGE="https://bookkeepingsheets.com/profit-margin-markup-calculator/";</script>
+</head><body>
+<div id="bs-pm" class="bs-tool">
+
+<div class="pm-card">
+<div class="pm-grid">
+<div style="grid-column:1/-1"><label for="pm-mode">What do you know?</label><select id="pm-mode"><option value="cp">Cost and selling price</option><option value="cm">Cost and target margin</option><option value="ck">Cost and markup</option><option value="pm">Selling price and margin</option></select></div>
+<div><label for="pm-cost">Cost ($)</label><input id="pm-cost" type="number" step="0.01" inputmode="decimal" placeholder="60.00"></div>
+<div><label for="pm-price">Selling price ($)</label><input id="pm-price" type="number" step="0.01" inputmode="decimal" placeholder="100.00"></div>
+<div><label for="pm-margin">Gross margin (%)</label><input id="pm-margin" type="number" step="0.01" inputmode="decimal" placeholder="40"></div>
+<div><label for="pm-markup">Markup (%)</label><input id="pm-markup" type="number" step="0.01" inputmode="decimal" placeholder="66.67"></div>
+</div>
+<div id="pm-out" aria-live="polite"></div>
+<button type="button" class="pm-btn" id="pm-reset">Reset</button>
+</div>
+</div>
+<div class="bse-credit">Free calculator by <a href="https://bookkeepingsheets.com/profit-margin-markup-calculator/?utm_source=embed&utm_medium=iframe" target="_blank" rel="noopener">Bookkeeping Sheets</a></div>
+<script>(function(){
+var R=document.getElementById('bs-pm');if(!R||R.dataset.init)return;R.dataset.init=1;
+var $=function(i){return document.getElementById(i)};
+function num(v){v=parseFloat(String(v).replace(/[$,%\s]/g,''));return isFinite(v)?v:NaN}
+function money(v){return (v<0?'-':'')+'$'+Math.abs(v).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})}
+function pct(v){return (Math.round(v*100)/100).toLocaleString('en-US',{maximumFractionDigits:2})+'%'}
+var F={cp:['pm-cost','pm-price'],cm:['pm-cost','pm-margin'],ck:['pm-cost','pm-markup'],pm:['pm-price','pm-margin']};
+function show(){var m=$('pm-mode').value;['pm-cost','pm-price','pm-margin','pm-markup'].forEach(function(id){$(id).closest('div').style.display=F[m].indexOf(id)>=0?'':'none'});calc()}
+function calc(){var m=$('pm-mode').value,c=num($('pm-cost').value),p=num($('pm-price').value),g=num($('pm-margin').value),k=num($('pm-markup').value),err='';
+ if(m==='cm'){if(g>=100)err='Margin must be below 100%.';else p=c/(1-g/100)}
+ else if(m==='ck'){p=c*(1+k/100)}
+ else if(m==='pm'){if(g>=100)err='Margin must be below 100%.';else c=p*(1-g/100)}
+ var o=$('pm-out');
+ if(err){o.innerHTML='<p class="pm-err">'+err+'</p>';return}
+ if(!isFinite(c)||!isFinite(p)){o.innerHTML='<p class="pm-hint">Enter the two values above to see your results.</p>';return}
+ var pr=p-c,mg=p?pr/p*100:0,mk=c?pr/c*100:0;
+ o.innerHTML='<div class="pm-kpi"><div><span>Cost</span><b>'+money(c)+'</b></div><div><span>Selling price</span><b>'+money(p)+'</b></div><div class="'+(pr<0?'d':'g')+'"><span>Gross profit</span><b>'+money(pr)+'</b></div><div><span>Gross margin</span><b>'+(p?pct(mg):'n/a')+'</b></div><div><span>Markup</span><b>'+(c?pct(mk):'n/a')+'</b></div></div>'+
+ '<p class="pm-ex">Margin = profit &divide; price = '+money(pr)+' &divide; '+money(p)+(p?' = '+pct(mg):'')+'. Markup = profit &divide; cost = '+money(pr)+' &divide; '+money(c)+(c?' = '+pct(mk):'')+'.</p>';
+}
+$('pm-mode').addEventListener('change',show);
+['pm-cost','pm-price','pm-margin','pm-markup'].forEach(function(id){$(id).addEventListener('input',calc)});
+$('pm-reset').onclick=function(){['pm-cost','pm-price','pm-margin','pm-markup'].forEach(function(id){$(id).value=''});calc()};
+show();
+})();
+</script>
+<script src="../assets/kit.js"></script>
+<script>(function(){function h(){try{var c=document.querySelector('.bse-credit');var y=Math.ceil((c||document.body).getBoundingClientRect().bottom+window.scrollY);if(y!==window.__bsH){window.__bsH=y;parent.postMessage({bsEmbed:1,h:y},'*')}}catch(e){}}
+window.addEventListener('load',function(){h();setTimeout(h,600);setTimeout(h,2000)});
+if(window.ResizeObserver)new ResizeObserver(h).observe(document.body);})();</script>
+</body></html>

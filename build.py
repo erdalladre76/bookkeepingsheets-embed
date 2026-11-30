@@ -34,6 +34,8 @@ def page(slug, c):
     url = f"{SITE}/{slug}/"
     title = clean_title(c["title"])
     tools = "".join(f'<div id="{html.escape(t)}" class="bs-tool"></div>' for t in c["tools"])
+    if c.get("html"):
+        tools = c["html"]
     styles = "".join(f"<style>{s}</style>" for s in c.get("sty", []))
     scripts = "".join(f"<script>{s.replace('</script', '<\\/script')}</script>" for s in c["scr"] if s.strip())
     return f"""<!doctype html>

@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Payroll Tax Calculator 2026: Employer Cost of an Employee – Bookkeeping Sheets</title>
+<meta name="robots" content="noindex,follow">
+<link rel="canonical" href="https://bookkeepingsheets.com/payroll-tax-calculator/">
+<style>@font-face{font-family:Manrope;src:url(../assets/manrope.woff2) format('woff2');font-weight:200 800;font-display:swap}
+html,body{margin:0;padding:0;background:#fff}
+body{font-family:Manrope,system-ui,-apple-system,'Segoe UI',Arial,sans-serif;color:#1b2733;font-size:16px;line-height:1.5;padding:4px 10px 0}
+.bk2{margin:0!important}
+.bse-credit{font-size:13px;color:#64748b;text-align:center;padding:10px 6px 14px}
+.bse-credit a{color:#0f766e;font-weight:700;text-decoration:none}
+.bse-credit a:hover{text-decoration:underline}</style>
+<script>window.BS_PAGE="https://bookkeepingsheets.com/payroll-tax-calculator/";</script>
+</head><body>
+<div id="bs-pt" class="bs-tool"></div>
+<div class="bse-credit">Free calculator by <a href="https://bookkeepingsheets.com/payroll-tax-calculator/?utm_source=embed&utm_medium=iframe" target="_blank" rel="noopener">Bookkeeping Sheets</a></div>
+<script>(window.BSKQ=window.BSKQ||[]).push({id:'bs-pt',key:'pt',title:'Payroll Tax Calculator 2026',
+inputs:[{id:'pay',label:'Gross pay per paycheck ($)',ph:'1800',step:10},
+{id:'fr',label:'Pay frequency',type:'select',opts:[['52','Weekly (52)'],['26','Every two weeks (26)'],['24','Twice a month (24)'],['12','Monthly (12)']],def:'26'},
+{id:'n',label:'Employees paid this amount',def:'1',step:1},
+{id:'fu',label:'FUTA rate after state credit',type:'select',opts:[['0.6','0.6% (most states)'],['2.1','2.1% (California, 2026 credit reduction)']],def:'0.6'},
+{id:'sr',label:'Your state unemployment (SUTA) rate (%)',def:'2.7',step:0.01},
+{id:'sb',label:'State unemployment wage base ($)',def:'7000',step:100},
+{id:'wc',label:'Workers’ comp and other employer costs (% of pay)',def:'0',step:0.1}],
+demo:{pay:'1800',fr:'26',n:'1',fu:'0.6',sr:'2.7',sb:'7000',wc:'1.5'},
+calc:function(v,F){
+ var p=+v.pay||0;if(!(p>0))return {hint:'Enter the gross pay on one paycheck (before any deductions).'};
+ var fr=+v.fr||26,n=Math.max(1,Math.round(+v.n||1)),fu=(+v.fu||0.6)/100,sr=(+v.sr||0)/100,sb=+v.sb||0,wc=(+v.wc||0)/100,WB=184500;
+ var yr=p*fr,ssw=Math.min(yr,WB),ss=0.062*ssw,md=0.0145*yr,am=0.009*Math.max(0,yr-200000),
+  futa=fu*Math.min(yr,7000),suta=sr*Math.min(yr,sb),wcc=wc*yr,emp=ss+md,er=ss+md+futa+suta+wcc;
+ var c1=Math.min(p,WB)*0.062,c2=p*0.0145,firstER=c1+c2+fu*Math.min(p,7000)+sr*Math.min(p,sb)+wc*p;
+ var rows=[['Gross pay per year',F.money(yr,0),F.money(yr*n,0)],
+  ['Employee: Social Security 6.2% (withheld)',F.money(ss,2),F.money(ss*n,2)],['Employee: Medicare 1.45% (withheld)',F.money(md,2),F.money(md*n,2)]];
+ if(am>0)rows.push(['Employee: Additional Medicare 0.9% over $200,000',F.money(am,2),F.money(am*n,2)]);
+ rows=rows.concat([['Employer: Social Security 6.2%',F.money(ss,2),F.money(ss*n,2)],['Employer: Medicare 1.45%',F.money(md,2),F.money(md*n,2)],
+  ['Employer: FUTA '+F.pct(fu*100,1)+' on first $7,000',F.money(futa,2),F.money(futa*n,2)],
+  ['Employer: state unemployment '+F.pct(sr*100,2)+' on first '+F.money(sb,0),F.money(suta,2),F.money(suta*n,2)]]);
+ if(wcc>0)rows.push(['Employer: workers’ comp / other '+F.pct(wc*100,1),F.money(wcc,2),F.money(wcc*n,2)]);
+ rows.push(['Employer taxes and costs on top of pay',F.money(er,2),F.money(er*n,2)],['Total cost of the employee',F.money(yr+er,2),F.money((yr+er)*n,2)]);
+ return {kpis:[['Employer cost on top of pay (year)',F.money(er*n,0),'g'],['Total payroll cost (year)',F.money((yr+er)*n,0)],
+  ['Employer taxes on the first paycheck',F.money(firstER*n,2)],['Employer cost as % of pay',F.pct(er/yr*100,1)]],
+ tables:[{title:'2026 payroll taxes, per employee and in total',head:['Item','Per employee','All '+n+' employee'+(n>1?'s':'')],rows:rows},
+ {title:'What the employee keeps before income tax',head:['Item','Per paycheck'],rows:[['Gross pay',F.money(p,2)],['Social Security + Medicare withheld',F.money(-(c1+c2),2)],['Pay after FICA (federal and state income tax still to come)',F.money(p-c1-c2,2)]]}],
+ note:'2026 rules: Social Security 6.2% each for employee and employer on wages up to $184,500; Medicare 1.45% each on all wages; employers withhold an extra 0.9% Medicare on wages over $200,000 (no employer match). FUTA is 6.0% on the first $7,000 per employee, cut to 0.6% by the state credit; California employers lose 1.5% of the credit for 2026. FUTA and state unemployment stop once each employee passes the wage base, so the first paychecks of the year cost more. State rates and wage bases differ: use the rate on your state notice. Federal and state income tax withholding is not an employer cost and is not shown.'}}});
+</script>
+<script src="../assets/kit.js"></script>
+<script>(function(){function h(){try{var c=document.querySelector('.bse-credit');var y=Math.ceil((c||document.body).getBoundingClientRect().bottom+window.scrollY);if(y!==window.__bsH){window.__bsH=y;parent.postMessage({bsEmbed:1,h:y},'*')}}catch(e){}}
+window.addEventListener('load',function(){h();setTimeout(h,600);setTimeout(h,2000)});
+if(window.ResizeObserver)new ResizeObserver(h).observe(document.body);})();</script>
+</body></html>

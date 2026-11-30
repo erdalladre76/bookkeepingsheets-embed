@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>1099 Tax Calculator 2026: How Much to Set Aside (Free) – Bookkeeping Sheets</title>
+<meta name="robots" content="noindex,follow">
+<link rel="canonical" href="https://bookkeepingsheets.com/1099-tax-calculator/">
+<style>@font-face{font-family:Manrope;src:url(../assets/manrope.woff2) format('woff2');font-weight:200 800;font-display:swap}
+html,body{margin:0;padding:0;background:#fff}
+body{font-family:Manrope,system-ui,-apple-system,'Segoe UI',Arial,sans-serif;color:#1b2733;font-size:16px;line-height:1.5;padding:4px 10px 0}
+.bk2{margin:0!important}
+.bse-credit{font-size:13px;color:#64748b;text-align:center;padding:10px 6px 14px}
+.bse-credit a{color:#0f766e;font-weight:700;text-decoration:none}
+.bse-credit a:hover{text-decoration:underline}</style>
+<script>window.BS_PAGE="https://bookkeepingsheets.com/1099-tax-calculator/";</script>
+</head><body>
+<div id="bs-t99" class="bs-tool"></div>
+<div class="bse-credit">Free calculator by <a href="https://bookkeepingsheets.com/1099-tax-calculator/?utm_source=embed&utm_medium=iframe" target="_blank" rel="noopener">Bookkeeping Sheets</a></div>
+<script>(window.BSKQ=window.BSKQ||[]).push({id:'bs-t99',key:'t99',title:'1099 Tax Calculator 2026',
+inputs:[{id:'fs',label:'Filing status',type:'select',opts:[['s','Single'],['m','Married filing jointly'],['h','Head of household']],def:'s'},
+{id:'inc',label:'1099 / self-employment income for 2026 ($)',ph:'60000',step:100},
+{id:'exp',label:'Business expenses (mileage, supplies, phone, fees) ($)',def:'0',step:100},
+{id:'w2',label:'W-2 wages from a job, if any (yours + spouse if joint) ($)',def:'0',step:100},
+{id:'wh',label:'Federal income tax already withheld from W-2 pay ($)',def:'0',step:50},
+{id:'ep',label:'Estimated tax payments already made for 2026 ($)',def:'0',step:50},
+{id:'st',label:'State income tax rate, if any (%)',def:'0',step:0.1}],
+demo:{fs:'s',inc:'60000',exp:'8000',w2:'0',wh:'0',ep:'0',st:'0'},
+calc:function(v,F){
+ var inc=+v.inc||0;if(!(inc>0))return {hint:'Enter your 2026 1099 income (everything clients and apps paid you, before expenses).'};
+ var fs=v.fs||'s',exp=+v.exp||0,w2=+v.w2||0,wh=+v.wh||0,ep=+v.ep||0,st=(+v.st||0)/100;
+ var SD={s:16100,m:32200,h:24150}[fs],AM={s:200000,m:250000,h:200000}[fs],WB=184500;
+ var BR={s:[[12400,.10],[50400,.12],[105700,.22],[201775,.24],[256225,.32],[640600,.35],[1e15,.37]],
+ m:[[24800,.10],[100800,.12],[211400,.22],[403550,.24],[512450,.32],[768700,.35],[1e15,.37]],
+ h:[[17700,.10],[67450,.12],[105700,.22],[201750,.24],[256200,.32],[640600,.35],[1e15,.37]]}[fs];
+ function itax(t){var tx=0,lo=0;for(var i=0;i<BR.length;i++){var hi=BR[i][0];if(t>lo)tx+=(Math.min(t,hi)-lo)*BR[i][1];lo=hi;}return tx;}
+ function rate(t){for(var i=0;i<BR.length;i++)if(t<=BR[i][0])return BR[i][1];return .37;}
+ function run(net){var base=net*0.9235;if(base<400)base=0;var ss=0.124*Math.min(base,Math.max(0,WB-w2)),md=0.029*base,
+  ad=0.009*Math.max(0,base-Math.max(0,AM-w2)),se=ss+md,half=se/2,agi=w2+net-half,tb=Math.max(0,agi-SD),
+  q=Math.max(0,Math.min(0.2*Math.max(0,net-half),0.2*tb)),ti=Math.max(0,tb-q),it=itax(ti);
+  return {base:base,ss:ss,md:md,ad:ad,se:se,half:half,agi:agi,tb:tb,q:q,ti:ti,it:it,fed:it+se+ad,stx:st*Math.max(0,net-half)};}
+ var net=Math.max(0,inc-exp),r=run(net),r0=run(0),extra=r.fed-r0.fed+r.stx,due=r.fed+r.stx-wh-ep,
+  pct=net>0?extra/net:0,big=r.tb>({s:200000,m:400000,h:200000}[fs]);
+ var rows=[['1099 income',F.money(inc,0)],['Business expenses',F.money(-exp,0)],['Net self-employment profit',F.money(net,0)],
+  ['Earnings subject to SE tax (92.35% of profit)',F.money(r.base,0)],['Social Security part (12.4%)',F.money(r.ss,2)],['Medicare part (2.9%)',F.money(r.md,2)]];
+ if(r.ad>0)rows.push(['Additional Medicare tax (0.9%)',F.money(r.ad,2)]);
+ rows=rows.concat([['Self-employment tax',F.money(r.se+r.ad,2)],['Deduction for half of SE tax',F.money(-r.half,2)],
+  ['W-2 wages',F.money(w2,0)],['Standard deduction',F.money(-SD,0)],['Qualified business income deduction (20%)',F.money(-r.q,0)],
+  ['Taxable income',F.money(r.ti,0)],['Federal income tax',F.money(r.it,2)],['Total federal tax (income + SE)',F.money(r.fed,2)]]);
+ if(r.stx>0)rows.push(['State income tax (rough: rate x profit)',F.money(r.stx,2)]);
+ if(wh+ep>0)rows.push(['Already withheld or paid',F.money(-(wh+ep),2)]);
+ rows.push([due>=0?'Still to pay for 2026':'Overpaid (refund)',F.money(Math.abs(due),2)]);
+ return {kpis:[['Tax on your 1099 income',F.money(extra,0),'g'],['Set aside from each $100 of profit',F.money(pct*100,0)],
+  ['Per quarter (balance ÷ 4)',F.money(Math.max(0,due)/4,0)],['Top federal bracket',F.pct(rate(r.ti)*100,0)]],
+ tables:[{title:'How your 2026 tax is worked out',head:['Item','Amount'],rows:rows}],
+ note:'2026 figures: standard deduction $16,100 single / $32,200 joint / $24,150 head of household; Social Security wage base $184,500; IRS brackets from Rev. Proc. 2025-32. Assumes the standard deduction, no credits (child tax credit etc.), no other income. "Tax on your 1099 income" = total tax with your 1099 profit minus the tax you would owe without it.'+(big?' Your income is above the level where the QBI deduction can be limited for some service businesses; check with a tax pro.':'')}}});
+</script>
+<script src="../assets/kit.js"></script>
+<script>(function(){function h(){try{var c=document.querySelector('.bse-credit');var y=Math.ceil((c||document.body).getBoundingClientRect().bottom+window.scrollY);if(y!==window.__bsH){window.__bsH=y;parent.postMessage({bsEmbed:1,h:y},'*')}}catch(e){}}
+window.addEventListener('load',function(){h();setTimeout(h,600);setTimeout(h,2000)});
+if(window.ResizeObserver)new ResizeObserver(h).observe(document.body);})();</script>
+</body></html>

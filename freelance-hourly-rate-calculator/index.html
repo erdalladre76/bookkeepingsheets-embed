@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Self-Employed &amp; Freelance Hourly Rate Calculator: What Should You Charge? – Bookkeeping Sheets</title>
+<meta name="robots" content="noindex,follow">
+<link rel="canonical" href="https://bookkeepingsheets.com/freelance-hourly-rate-calculator/">
+<style>@font-face{font-family:Manrope;src:url(../assets/manrope.woff2) format('woff2');font-weight:200 800;font-display:swap}
+html,body{margin:0;padding:0;background:#fff}
+body{font-family:Manrope,system-ui,-apple-system,'Segoe UI',Arial,sans-serif;color:#1b2733;font-size:16px;line-height:1.5;padding:4px 10px 0}
+.bk2{margin:0!important}
+.bse-credit{font-size:13px;color:#64748b;text-align:center;padding:10px 6px 14px}
+.bse-credit a{color:#0f766e;font-weight:700;text-decoration:none}
+.bse-credit a:hover{text-decoration:underline}</style><style>
+#bs-fr{--n:#12355B;--g:#1D7A4F;--m:#E8F3EC;--b:#d5dde6;font-family:inherit;margin:2rem 0}
+#bs-fr *{box-sizing:border-box}
+#bs-fr .fr-card{border:1px solid var(--b);border-radius:14px;background:#fff;padding:20px;box-shadow:0 2px 10px rgba(18,53,91,.06)}
+#bs-fr .fr-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:14px}
+#bs-fr label{display:block;font-size:.8rem;font-weight:600;color:#4a5a6a;margin-bottom:4px}
+#bs-fr input{width:100%;padding:9px 10px;border:1px solid var(--b);border-radius:8px;font:inherit;font-size:.95rem;background:#fffdf3}
+#bs-fr input:focus{outline:2px solid var(--g);border-color:var(--g)}
+#bs-fr .fr-kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-bottom:16px}
+#bs-fr .fr-kpi div{background:#f3f6f9;border-radius:10px;padding:12px}
+#bs-fr .fr-kpi div.g{background:var(--m)}
+#bs-fr .fr-kpi b{display:block;font-size:1.25rem;color:var(--n)}
+#bs-fr .fr-kpi span{font-size:.72rem;color:#4a5a6a;font-weight:600;text-transform:uppercase;letter-spacing:.03em}
+#bs-fr h4{margin:0 0 8px;font-size:.92rem;color:var(--n)}
+#bs-fr .fr-scroll{overflow-x:auto}
+#bs-fr table{width:100%;border-collapse:collapse;font-size:.88rem}
+#bs-fr th{background:var(--n);color:#fff;padding:8px;font-weight:600;text-align:left}
+#bs-fr td{padding:7px 8px;border-bottom:1px solid #edf1f5}
+#bs-fr .r{text-align:right;white-space:nowrap}
+#bs-fr tr.fr-hl td{background:var(--m);font-weight:700}
+#bs-fr .fr-ex,#bs-fr .fr-hint{font-size:.85rem;color:#5b6876;margin:12px 0 0}
+#bs-fr .fr-err{color:#a12626;font-weight:600}
+#bs-fr .fr-btn{border:1px solid var(--n);background:#fff;color:var(--n);border-radius:9px;padding:8px 14px;font:inherit;font-size:.85rem;font-weight:600;cursor:pointer;margin:12px 6px 0 0}
+</style>
+<script>window.BS_PAGE="https://bookkeepingsheets.com/freelance-hourly-rate-calculator/";</script>
+</head><body>
+<div id="bs-fr" class="bs-tool">
+
+<div class="fr-card">
+<div class="fr-grid">
+<div><label for="fr-pay">Take-home pay you want per year ($)</label><input id="fr-pay" type="number" step="100" inputmode="decimal" placeholder="60000"></div>
+<div><label for="fr-exp">Business expenses per year ($)</label><input id="fr-exp" type="number" step="100" inputmode="decimal" placeholder="8000"></div>
+<div><label for="fr-tax">Tax set-aside (% of profit)</label><input id="fr-tax" type="number" step="1" inputmode="decimal" value="25"></div>
+<div><label for="fr-weeks">Working weeks per year</label><input id="fr-weeks" type="number" step="1" inputmode="decimal" value="48"></div>
+<div><label for="fr-hrs">Billable hours per week</label><input id="fr-hrs" type="number" step="1" inputmode="decimal" value="25"></div>
+<div><label for="fr-buf">Profit buffer (%)</label><input id="fr-buf" type="number" step="1" inputmode="decimal" value="10"></div>
+</div>
+<div id="fr-out" aria-live="polite"></div>
+<button type="button" class="fr-btn" id="fr-demo">Load example</button><button type="button" class="fr-btn" id="fr-reset">Reset</button>
+<p class="fr-hint">Your numbers stay in your browser.</p>
+</div>
+</div>
+<div class="bse-credit">Free calculator by <a href="https://bookkeepingsheets.com/freelance-hourly-rate-calculator/?utm_source=embed&utm_medium=iframe" target="_blank" rel="noopener">Bookkeeping Sheets</a></div>
+<script>(function(){
+var R=document.getElementById('bs-fr');if(!R||R.dataset.init)return;R.dataset.init=1;
+var $=function(i){return document.getElementById(i)};
+var IDS=['fr-pay','fr-exp','fr-tax','fr-weeks','fr-hrs','fr-buf'];
+function num(v){v=parseFloat(String(v).replace(/[$,%\s]/g,''));return isFinite(v)?v:NaN}
+function money(v,d){d=d==null?2:d;return '$'+v.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d})}
+function need(pay,exp,tax,buf){return (pay/(1-tax/100)+exp)*(1+buf/100)}
+function calc(){var pay=num($('fr-pay').value),exp=num($('fr-exp').value)||0,tax=num($('fr-tax').value),wk=num($('fr-weeks').value),hr=num($('fr-hrs').value),buf=num($('fr-buf').value)||0,o=$('fr-out');
+ if(!isFinite(pay)||pay<=0||!isFinite(tax)||!isFinite(wk)||!isFinite(hr)){o.innerHTML='<p class="fr-hint">Enter the income you want to take home and your working time to see your rate.</p>';return}
+ if(tax>=100||wk<=0||hr<=0){o.innerHTML='<p class="fr-err">Check your numbers: tax must be below 100% and weeks and hours above zero.</p>';return}
+ var rev=need(pay,exp,tax,buf),hours=wk*hr,rate=rev/hours;
+ var h='<div class="fr-kpi"><div class="g"><span>Minimum hourly rate</span><b>'+money(rate)+'</b></div><div><span>Day rate (8 billable hrs)</span><b>'+money(rate*8,0)+'</b></div><div><span>Revenue needed per year</span><b>'+money(rev,0)+'</b></div><div><span>Revenue per month</span><b>'+money(rev/12,0)+'</b></div></div>';
+ var rows='';[15,20,25,30,35].forEach(function(x){rows+='<tr'+(x===Math.round(hr)?' class="fr-hl"':'')+'><td>'+x+' hrs / week</td><td class="r">'+money(rev/(wk*x))+'</td><td class="r">'+money(rev/(wk*x)*8,0)+'</td></tr>'});
+ h+='<h4>Rate at different billable hours</h4><div class="fr-scroll"><table><thead><tr><th>Billable time</th><th class="r">Hourly rate</th><th class="r">Day rate</th></tr></thead><tbody>'+rows+'</tbody></table></div>';
+ h+='<p class="fr-ex">('+money(pay,0)+' take-home &divide; (1 &minus; '+tax+'% tax) + '+money(exp,0)+' expenses) &times; (1 + '+buf+'% buffer) = '+money(rev,0)+' a year, over '+Math.round(hours).toLocaleString('en-US')+' billable hours.</p>';
+ o.innerHTML=h;try{localStorage.setItem('bs-fr-v1',JSON.stringify(IDS.map(function(i){return $(i).value})))}catch(e){}}
+IDS.forEach(function(i){$(i).addEventListener('input',calc)});
+$('fr-demo').onclick=function(){var d=['60000','8000','25','48','25','10'];IDS.forEach(function(i,k){$(i).value=d[k]});calc()};
+$('fr-reset').onclick=function(){$('fr-pay').value='';$('fr-exp').value='';calc()};
+var s=null;try{s=JSON.parse(localStorage.getItem('bs-fr-v1')||'null')}catch(e){}
+if(s)IDS.forEach(function(i,k){if(s[k]!=null&&s[k]!=='')$(i).value=s[k]});
+calc();
+})();
+</script>
+<script src="../assets/kit.js"></script>
+<script>(function(){function h(){try{var c=document.querySelector('.bse-credit');var y=Math.ceil((c||document.body).getBoundingClientRect().bottom+window.scrollY);if(y!==window.__bsH){window.__bsH=y;parent.postMessage({bsEmbed:1,h:y},'*')}}catch(e){}}
+window.addEventListener('load',function(){h();setTimeout(h,600);setTimeout(h,2000)});
+if(window.ResizeObserver)new ResizeObserver(h).observe(document.body);})();</script>
+</body></html>
