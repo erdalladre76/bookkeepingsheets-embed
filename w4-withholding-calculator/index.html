@@ -20,7 +20,7 @@ inputs:[{id:'fs',label:'Filing status',type:'select',opts:[['s','Single'],['m','
 {id:'pf',label:'How often are you paid?',type:'select',opts:[['52','Weekly'],['26','Every 2 weeks'],['24','Twice a month'],['12','Monthly']],def:'26'},
 {id:'pay',label:'Taxable pay per paycheck (gross minus 401(k) / health premiums) ($)',ph:'2300',step:10},
 {id:'wh',label:'Federal income tax withheld per paycheck now ($)',ph:'180',step:1},
-{id:'left',label:'Paychecks left in 2027 (incl. next one)',def:'',ph:'all',step:1},
+{id:'left',label:'Paychecks left in 2027 (blank = whole year)',def:'',ph:'all',step:1},
 {id:'ytd',label:'Federal tax already withheld in 2027 ($)',def:'0',step:10},
 {id:'sp',label:'Other job or spouse\'s wages for 2027, per year ($)',def:'0',step:100},
 {id:'spw',label:'Federal tax withheld from that job, per year ($)',def:'0',step:10},
@@ -34,7 +34,7 @@ inputs:[{id:'fs',label:'Filing status',type:'select',opts:[['s','Single'],['m','
 demo:{fs:'m',pf:'26',pay:'2300',wh:'103',left:'',ytd:'0',sp:'48000',spw:'1500',oi:'0',kid:'0',od:'0',sr:'0',tot:'0',it:'0',tr:'0'},
 calc:function(v,F){
  var pay=+v.pay||0;if(!(pay>0))return {hint:'Enter the taxable pay on one paycheck and the federal income tax withheld from it (from your pay stub).'};
- var fs=v.fs||'s',m=fs=='m',pf=+v.pf||26,wh=+v.wh||0,left=v.left===''||v.left==null?pf:Math.max(0,Math.min(pf,Math.round(+v.left)||0)),ytd=+v.ytd||0,
+ var fs=v.fs||'s',m=fs=='m',pf=+v.pf||26,wh=+v.wh||0,left=+v.left>0?Math.min(pf,Math.round(+v.left)):pf,ytd=+v.ytd||0,
  sp=+v.sp||0,spw=+v.spw||0,oi=+v.oi||0,kid=+v.kid||0,od=+v.od||0,sr=Math.min(+v.sr||0,m?2:1),tot=Math.max(0,+v.tot||0),itm=+v.it||0,tr=Math.max(0,+v.tr||0);
  var BR={s:[[12800,.10],[52025,.12],[109125,.22],[208325,.24],[264550,.32],[661375,.35],[1e15,.37]],
  m:[[25600,.10],[104050,.12],[218250,.22],[416650,.24],[529100,.32],[793650,.35],[1e15,.37]],
