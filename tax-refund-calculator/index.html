@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tax Refund Calculator 2026: Estimate Your Federal Refund (Free) – Bookkeeping Sheets</title>
+<meta name="robots" content="noindex,follow">
+<link rel="canonical" href="https://bookkeepingsheets.com/tax-refund-calculator/">
+<style>@font-face{font-family:Manrope;src:url(../assets/manrope.woff2) format('woff2');font-weight:200 800;font-display:swap}
+html,body{margin:0;padding:0;background:#fff}
+body{font-family:Manrope,system-ui,-apple-system,'Segoe UI',Arial,sans-serif;color:#1b2733;font-size:16px;line-height:1.5;padding:4px 10px 0}
+.bk2{margin:0!important}
+.bse-credit{font-size:13px;color:#64748b;text-align:center;padding:10px 6px 14px}
+.bse-credit a{color:#0f766e;font-weight:700;text-decoration:none}
+.bse-credit a:hover{text-decoration:underline}</style>
+<script>window.BS_PAGE="https://bookkeepingsheets.com/tax-refund-calculator/";</script>
+</head><body>
+<div id="bs-tr" class="bs-tool"></div>
+<div class="bse-credit">Free calculator by <a href="https://bookkeepingsheets.com/tax-refund-calculator/?utm_source=embed&utm_medium=iframe" target="_blank" rel="noopener">Bookkeeping Sheets</a></div>
+<script>(window.BSKQ=window.BSKQ||[]).push({id:'bs-tr',key:'tr',title:'Tax Refund Calculator 2026',
+inputs:[{id:'fs',label:'Filing status',type:'select',opts:[['s','Single'],['m','Married filing jointly'],['h','Head of household']],def:'s'},
+{id:'w',label:'W-2 wages for 2026, Box 1 (yours + spouse if joint) ($)',ph:'52000',step:100},
+{id:'wh',label:'Federal income tax withheld, W-2 Box 2 ($)',ph:'4200',step:50},
+{id:'oi',label:'Other taxable income: interest, unemployment, side income after expenses ($)',def:'0',step:100},
+{id:'kid',label:'Children under 17 (with SSN)',type:'select',opts:[['0','0'],['1','1'],['2','2'],['3','3'],['4','4'],['5','5 or more']],def:'0'},
+{id:'od',label:'Other dependents (age 17+ child, parent you support)',type:'select',opts:[['0','0'],['1','1'],['2','2'],['3','3']],def:'0'},
+{id:'sr',label:'How many of you are 65 or older?',type:'select',opts:[['0','None'],['1','One'],['2','Two (joint only)']],def:'0'},
+{id:'tip',label:'Qualified tips included in wages ($)',def:'0',step:50},
+{id:'ot',label:'Overtime premium included in wages (the "half" of time-and-a-half) ($)',def:'0',step:50},
+{id:'it',label:'Itemized deductions, if more than standard ($)',def:'0',step:100},
+{id:'ep',label:'Estimated tax payments made for 2026 ($)',def:'0',step:50}],
+demo:{fs:'h',w:'42000',wh:'2100',oi:'0',kid:'2',od:'0',sr:'0',tip:'0',ot:'0',it:'0',ep:'0'},
+calc:function(v,F){
+ var w=+v.w||0,oi=+v.oi||0;if(!(w>0||oi>0))return {hint:'Enter your 2026 W-2 wages (Box 1) and the federal tax withheld (Box 2).'};
+ var fs=v.fs||'s',wh=+v.wh||0,kid=+v.kid||0,od=+v.od||0,sr=Math.min(+v.sr||0,fs=='m'?2:1),tip=Math.max(0,+v.tip||0),ot=Math.max(0,+v.ot||0),itm=+v.it||0,ep=+v.ep||0,m=fs=='m';
+ var BR={s:[[12400,.10],[50400,.12],[105700,.22],[201775,.24],[256225,.32],[640600,.35],[1e15,.37]],
+ m:[[24800,.10],[100800,.12],[211400,.22],[403550,.24],[512450,.32],[768700,.35],[1e15,.37]],
+ h:[[17700,.10],[67450,.12],[105700,.22],[201750,.24],[256200,.32],[640600,.35],[1e15,.37]]}[fs];
+ function itax(t){var tx=0,lo=0;for(var i=0;i<BR.length;i++){var hi=BR[i][0];if(t>lo)tx+=(Math.min(t,hi)-lo)*BR[i][1];lo=hi;}return tx;}
+ var agi=w+oi;
+ var SD={s:16100,m:32200,h:24150}[fs]+sr*(m?1650:2050);
+ var ded=Math.max(SD,itm),useI=itm>SD;
+ var sen=Math.max(0,sr*6000-0.06*Math.max(0,agi-(m?150000:75000)));
+ var ph=Math.max(0,agi-(m?300000:150000)),phs=Math.floor(ph/1000)*100;
+ var tipD=Math.max(0,Math.min(tip,25000)-phs),otD=Math.max(0,Math.min(ot,m?25000:12500)-phs);
+ var ti=Math.max(0,agi-ded-sen-tipD-otD),tax=itax(ti);
+ var ctcMax=2200*kid+500*od,red=Math.ceil(Math.max(0,agi-(m?400000:200000))/1000)*50,ctcAll=Math.max(0,ctcMax-red);
+ var ctcK=Math.min(ctcAll,2200*kid),nonref=Math.min(tax,ctcAll),left=ctcAll-nonref,unusedK=Math.max(0,ctcK-nonref);
+ var actc=Math.min(unusedK,1700*kid,Math.max(0,0.15*(w-2500)));
+ var ek=Math.min(kid,3),E=[[.0765,8680,10860,18140,.0765],[.34,13020,23890,31160,.1598],[.40,18290,23890,31160,.2106],[.45,18290,23890,31160,.2106]][ek];
+ var th=m?E[3]:E[2],mx=Math.round(E[1]*E[0]),eicV=0;
+ if(w>0&&oi<=12200&&!(kid==0&&sr>=(m?2:1))){var a=Math.min(mx,w*E[0]),inc=Math.max(w,agi);if(inc>th)a=Math.min(a,mx-(inc-th)*E[4]);eicV=Math.max(0,a);}
+ var taxAfter=tax-nonref,pay=wh+ep+actc+eicV,res=pay-taxAfter;
+ var rows=[['W-2 wages',F.money(w,0)]];if(oi)rows.push(['Other taxable income',F.money(oi,0)]);
+ rows.push(['Adjusted gross income',F.money(agi,0)],[useI?'Itemized deductions':'Standard deduction'+(sr?' (incl. 65+ extra)':''),F.money(-ded,0)]);
+ if(sen)rows.push(['Senior deduction (65+)',F.money(-sen,0)]);if(tipD)rows.push(['No tax on tips deduction',F.money(-tipD,0)]);if(otD)rows.push(['No tax on overtime deduction',F.money(-otD,0)]);
+ rows.push(['Taxable income',F.money(ti,0)],['Federal income tax (2026 brackets)',F.money(tax,2)]);
+ if(ctcMax)rows.push(['Child / other dependent credit used against tax',F.money(-nonref,2)]);
+ rows.push(['Tax after credits',F.money(taxAfter,2)],['Federal tax withheld',F.money(wh,2)]);
+ if(ep)rows.push(['Estimated payments',F.money(ep,2)]);if(actc)rows.push(['Refundable child tax credit (ACTC)',F.money(actc,2)]);if(eicV)rows.push(['Earned income tax credit (EITC)',F.money(eicV,2)]);
+ rows.push([res>=0?'Estimated refund':'Estimated amount you owe',F.money(Math.abs(res),2)]);
+ var lost=left-actc>0.5?F.money(left-actc,0):null;
+ return {kpis:[[res>=0?'Estimated refund':'You may owe',F.money(Math.abs(res),0),res>=0?'g':'r'],['Tax after credits',F.money(taxAfter,0)],['Refundable credits',F.money(actc+eicV,0)],['Withheld + paid',F.money(wh+ep,0)]],
+ tables:[{title:'How your 2026 refund is worked out',head:['Item','Amount'],rows:rows}],
+ note:'Tax year 2026 (the return you file in early 2027). Uses IRS figures from Rev. Proc. 2025-32: standard deduction $16,100 / $32,200 / $24,150, child tax credit $2,200 per child (up to $1,700 refundable), EITC up to $664 / $4,427 / $7,316 / $8,231. Federal only. Not included: self-employment tax, education credits, child care credit, capital gains rates, AMT. The EITC needs earned income, investment income of $12,200 or less, and (with no children) age 25 to 64. The IRS EIC table works in $50 income steps, so your real EITC can differ by a few dollars.'+(lost?' Part of your child credit ('+lost+') could not be used or refunded at this income.':'')}}});
+</script>
+<script src="../assets/kit.js"></script>
+<script>(function(){function h(){try{var c=document.querySelector('.bse-credit');var y=Math.ceil((c||document.body).getBoundingClientRect().bottom+window.scrollY);if(y!==window.__bsH){window.__bsH=y;parent.postMessage({bsEmbed:1,h:y},'*')}}catch(e){}}
+window.addEventListener('load',function(){h();setTimeout(h,600);setTimeout(h,2000)});
+if(window.ResizeObserver)new ResizeObserver(h).observe(document.body);})();</script>
+</body></html>
