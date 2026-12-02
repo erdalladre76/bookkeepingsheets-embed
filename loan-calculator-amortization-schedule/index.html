@@ -20,8 +20,9 @@ inputs:[{id:'amt',label:'Loan amount ($)',ph:'50000',step:100},{id:'apr',label:'
 {id:'ppy',label:'Payment frequency',type:'select',def:'12',opts:[['12','Monthly'],['26','Every two weeks'],['52','Weekly'],['4','Quarterly']]},
 {id:'xtra',label:'Extra payment each period ($, optional)',ph:'0',step:10},{id:'start',label:'First payment date',type:'date'}],
 demo:{amt:'50000',apr:'8.5',yrs:'5',ppy:'12',xtra:'0',start:''},
-calc:function(v,F){var A=v.amt,apr=v.apr,y=v.yrs,ppy=+v.ppy||12,x=v.xtra||0;
+calc:function(v,F){var A=v.amt,apr=v.apr,y=v.yrs,ppy=+v.ppy||12,x=Math.max(0,v.xtra||0);
  if(!(A>0)||!(apr>=0)||!(y>0))return {hint:'Enter the loan amount, interest rate and term to see your payment and schedule.'};
+ if(y>50)return {hint:'Enter a term of 50 years or less.'};if(apr>100)return {hint:'Enter an interest rate of 100% or less.'};
  var r=apr/100/ppy,n=Math.round(y*ppy),P=r?A*r/(1-Math.pow(1+r,-n)):A/n;
  var d0=v.start?new Date(v.start+'T00:00:00'):null,bal=A,ti=0,tp=0,rows=[],yr={},k=0;
  function dt(i){if(!d0)return '';var d=new Date(d0);if(ppy===12)d.setMonth(d.getMonth()+i);else if(ppy===4)d.setMonth(d.getMonth()+3*i);else d.setDate(d.getDate()+Math.round(365.25/ppy*i));return (d.getMonth()+1)+'/'+d.getDate()+'/'+d.getFullYear()}
